@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon">📚</span>
+      <div>
+        <h1>Libra</h1>
+        <p>LIBRARY MANAGEMENT SYSTEM</p>
+      </div>
+    </div>
+    <span class="top-note">College Mini Project</span>
+  </header>
+
+  <main class="container">
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">YOUR DIGITAL LIBRARY</p>
+        <h2>Manage your library<br><span>with ease.</span></h2>
+        <p class="welcome-copy">Keep track of books, availability and lending — all in one place.</p>
+      </div>
+      <div class="welcome-art">📖</div>
+    </section>
+
+    <section class="stats">
+      <article class="stat-card">
+        <span class="stat-icon purple">📚</span>
+        <div><p>Total Books</p><strong id="totalBooks">0</strong></div>
+      </article>
+      <article class="stat-card">
+        <span class="stat-icon green">✓</span>
+        <div><p>Available</p><strong id="availableBooks">0</strong></div>
+      </article>
+      <article class="stat-card">
+        <span class="stat-icon orange">↗</span>
+        <div><p>Issued</p><strong id="issuedBooks">0</strong></div>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">LIBRARY COLLECTION</p>
+          <h2>Book inventory</h2>
+        </div>
+        <button class="primary-btn" id="showFormBtn">＋ Add a book</button>
+      </div>
+
+      <form id="bookForm" class="book-form hidden">
+        <h3 id="formTitle">Add new book</h3>
+        <div class="form-grid">
+          <label>Book title
+            <input id="bookTitle" type="text" placeholder="e.g. The Alchemist" required>
+          </label>
+          <label>Author
+            <input id="bookAuthor" type="text" placeholder="e.g. Paulo Coelho" required>
+          </label>
+          <label>Category
+            <input id="bookCategory" type="text" placeholder="e.g. Fiction" required>
+          </label>
+          <label>ISBN (optional)
+            <input id="bookIsbn" type="text" placeholder="e.g. 9780061122415">
+          </label>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="secondary-btn" id="cancelBtn">Cancel</button>
+          <button type="submit" class="primary-btn">Save book</button>
+        </div>
+      </form>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <span>⌕</span>
+          <input id="searchInput" type="search" placeholder="Search by title, author or category...">
+        </div>
+        <select id="filterSelect">
+          <option value="all">All books</option>
+          <option value="available">Available</option>
+          <option value="issued">Issued</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>BOOK DETAILS</th>
+              <th>CATEGORY</th>
+              <th>ISBN</th>
+              <th>STATUS</th>
+              <th>ACTIONS</th>
+            </tr>
+          </thead>
+          <tbody id="bookTableBody"></tbody>
+        </table>
+        <div id="emptyState" class="empty-state">
+          <span>📘</span>
+          <h3>No books found</h3>
+          <p>Add a book to get your library started.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>Library Management System · Built with HTML, CSS & JavaScript</footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
